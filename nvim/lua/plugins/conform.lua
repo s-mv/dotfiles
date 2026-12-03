@@ -15,6 +15,9 @@ return {
 					},
 					stdin = true,
 				},
+				["tex-fmt"] = {
+					prepend_args = { "--config", vim.fn.expand("~/.config/tex-fmt/tex-fmt.toml") },
+				},
 			},
 			formatters_by_ft = {
 				python = { "black" },
@@ -24,6 +27,7 @@ return {
 				lua = { "stylua" },
 				ocaml = { "ocamlformat" },
 				markdown = { "prettier" },
+				tex = { "tex-fmt" },
 			},
 		})
 	end,

@@ -1,5 +1,7 @@
-CONFIGS = fusuma fuzzel hypr waybar i3 polybar nvim nwg-drawer alacritty picom rofi touchegg sway sioyek wallpapers zathura gdb
+CONFIGS = fusuma fuzzel hypr waybar i3 polybar nvim nwg-drawer alacritty picom rofi touchegg tex-fmt sway sioyek wallpapers zathura gdb
 FILES   = starship.toml libinput-gestures.conf
+
+.PHONY: beamer
 
 smv:
 	@for name in $(CONFIGS); do \
@@ -19,6 +21,12 @@ smv:
 		fi; \
 		ln -sfn $(PWD)/$$file $$HOME/.config/$$file; \
 	done
+
+beamer: beamer/beamerthemesmv.sty
+	@mkdir -p ~/texmf/tex/latex/smv
+	@ln -sf $(CURDIR)/beamer/beamerthemesmv.sty \
+		~/texmf/tex/latex/smv/
+	@mktexlsr ~/texmf
 
 nobak:
 	@read -p "This will delete all ~/.config/*.bak files and dirs. Proceed? [y/N] " ans; \

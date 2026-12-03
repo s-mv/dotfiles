@@ -6,4 +6,4 @@ map o exec "zathura '$FILE'"
 set recolor-lightcolor "rgba(0, 0, 0, 0)" 
 set recolor-darkcolor "rgba(255, 255, 255, 1)" 
 set selection-clipboard clipboard
-
+map b toggle_statusbar

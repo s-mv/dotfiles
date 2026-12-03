@@ -1,0 +1,219 @@
+\ProvidesPackage{beamerthemesmv}[2026/11/11 smv theme]
+
+\usetheme{metropolis}
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{listings}
+\tcbuselibrary{listings,skins,breakable}
+
+\metroset{
+  progressbar=frametitle,
+  numbering=fraction,
+  sectionpage=none
+}
+
+\usefonttheme{professionalfonts}
+
+\definecolor{smvBackground}{HTML}{ffffff}
+\definecolor{smvForeground}{HTML}{302638}
+\definecolor{smvAccent}{HTML}{e87532}
+\definecolor{smvMuted}{HTML}{817486}
+\definecolor{smvSecondary}{HTML}{76518d}
+\definecolor{smvSurface}{HTML}{f0eaf3}
+
+\definecolor{smvRed}{HTML}{c65353}
+\definecolor{smvYellow}{HTML}{d99b35}
+\definecolor{smvBlue}{HTML}{657fA5}
+\definecolor{smvPurple}{HTML}{76518d}
+
+\definecolor{smvOrangeLight}{HTML}{f5e0c8}
+\definecolor{smvPurpleLight}{HTML}{eae1f0}
+\definecolor{smvBorder}{HTML}{e5dce5}
+
+\setbeamerfont{title}{
+  series=\bfseries,
+  size=\LARGE
+}
+
+\setbeamerfont{subtitle}{
+  size=\normalsize
+}
+
+\setbeamerfont{frametitle}{
+  series=\bfseries,
+  size=\Large
+}
+
+\setbeamerfont{section title}{
+  series=\bfseries,
+  size=\Huge
+}
+
+\setbeamerfont{block title}{
+  series=\bfseries
+}
+
+\setbeamerfont{block body}{
+  size=\normalsize
+}
+
+\setbeamercolor{normal text}{
+  fg=smvForeground,
+  bg=smvBackground
+}
+
+\setbeamercolor{background canvas}{
+  bg=smvBackground
+}
+
+\setbeamercolor{structure}{
+  fg=smvSecondary
+}
+
+\setbeamercolor{title}{
+  fg=smvSecondary
+}
+
+\setbeamercolor{subtitle}{
+  fg=smvMuted
+}
+
+\setbeamercolor{author}{
+  fg=smvMuted
+}
+
+\setbeamercolor{date}{
+  fg=smvMuted
+}
+
+\setbeamercolor{institute}{
+  fg=smvMuted
+}
+
+\setbeamercolor{frametitle}{
+  fg=smvSecondary,
+  bg=smvBackground
+}
+
+\setbeamercolor{progress bar}{
+  fg=smvAccent,
+  bg=smvBorder
+}
+
+\setbeamercolor{title separator}{
+  fg=smvAccent
+}
+
+\setbeamercolor{progress bar in head/foot}{
+  fg=smvAccent,
+  bg=smvBorder
+}
+
+\setbeamercolor{block title}{
+  fg=smvSecondary,
+  bg=smvSurface
+}
+
+\setbeamercolor{block body}{
+  fg=smvForeground,
+  bg=smvSurface
+}
+
+\setbeamercolor{block title alerted}{
+  fg=smvRed,
+  bg=smvOrangeLight
+}
+
+\setbeamercolor{block body alerted}{
+  fg=smvForeground,
+  bg=smvOrangeLight
+}
+
+\setbeamercolor{block title example}{
+  fg=smvPurple,
+  bg=smvPurpleLight
+}
+
+\setbeamercolor{block body example}{
+  fg=smvForeground,
+  bg=smvPurpleLight
+}
+
+\setbeamercolor{alerted text}{
+  fg=smvAccent
+}
+
+\setbeamercolor{example text}{
+  fg=smvSecondary
+}
+
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamercolor{itemize item}{
+  fg=smvAccent
+}
+
+\setbeamercolor{itemize subitem}{
+  fg=smvSecondary
+}
+
+\setbeamercolor{enumerate item}{
+  fg=smvAccent
+}
+
+\setbeamercolor{bibliography entry author}{
+  fg=smvSecondary
+}
+
+\setbeamercolor{bibliography entry title}{
+  fg=smvForeground
+}
+
+\setbeamercolor{bibliography entry location}{
+  fg=smvMuted
+}
+
+\setbeamercolor{bibliography entry note}{
+  fg=smvMuted
+}
+
+\setbeamercolor{smv code}{
+  fg=smvForeground,
+  bg=smvPurpleLight
+}
+
+\newtcblisting{smvCode}[1][]{
+  enhanced,
+  listing only,
+  breakable,
+  colback=smvPurpleLight,
+  colframe=smvPurpleLight,
+  boxrule=0pt,
+  arc=0mm,
+  left=6pt,
+  right=6pt,
+  top=5pt,
+  bottom=5pt,
+  listing options={
+    basicstyle=\ttfamily\scriptsize,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=2,
+    xleftmargin=0pt,
+    escapeinside={(*@}{@*)}
+  },
+  #1
+}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\lstset{
+  escapeinside={(*@}{@*)}
+}
+
+\endinput
