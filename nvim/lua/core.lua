@@ -22,7 +22,7 @@ vim.filetype.add({
 vim.keymap.set("n", "<C-f>", function()
 	require("conform").format({
 		async = false,
-		lsp_fallback = true,
+		lsp_format = "format",
 	})
 end, { desc = "[F]ormat buffer" })
 
