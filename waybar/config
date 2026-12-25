@@ -1,77 +1,88 @@
 {
-  "layer": "top",
-  "position": "bottom",
-  "exclusive": true,
-  "passthrough": false,
-  "gtk-layer-shell": true,
-  
-  "modules-left": [
-    "hyprland/workspaces",
-    "hyprland/window"
-  ],
+    "layer": "top",
+    "position": "bottom",
+    "height": 16,
+    "spacing": 10,
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
 
-  "modules-right": [
-    "filesystem",
-    "pulseaudio",
-    "keyboard-state",
-    "memory",
-    "cpu",
-    "network",
-    "clock",
-    "battery"
-  ],
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
 
-  "hyprland/workspaces": {
-    "disable-scroll": true,
-    "format": "{name}"
-  },
+    "modules-right": [
+        "filesystem",
+        "pulseaudio",
+        "keyboard-state",
+        "memory",
+        "cpu",
+        "network",
+        "clock",
+        "battery"
+    ],
 
-  "hyprland/window": {
-    "format": "{title}",
-    "max-length": 60
-  },
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "format": "{name}"
+    },
 
-  "disk": {
-    "interval": 25,
-    "path": "/",
-    "format": "<span color='#857C63'>/ </span>{percentage_used}%"
-  },
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 60
+    },
 
-  "pulseaudio": {
-    "format": "<span color='#F0C674'>VOL </span>{volume}%",
-    "format-muted": "<span color='#707880'>muted</span>",
-    "scroll-step": 1
-  },
+    "filesystem": {
+        "interval": 25,
+        "path": "/",
+        "format": "<span color='#00FF66'>/ </span>{percentage_used}%"
+    },
 
-  "memory": {
-    "interval": 2,
-    "format": "<span color='#F0C674'>RAM </span>{percentage}%"
-  },
+    "pulseaudio": {
+        "format": "<span color='#00FF66'>VOL </span>{volume}%",
+        "format-muted": "<span color='#00FF66'>VOL </span>MUTED",
+        "scroll-step": 1
+    },
 
-  "cpu": {
-    "interval": 2,
-    "format": "<span color='#F0C674'>CPU </span>{usage}%"
-  },
+    "keyboard-state": {
+        "numlock": true,
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": "<span color='#00FF66'>ON</span>",
+            "unlocked": "OFF"
+        }
+    },
 
-  "network": {
-    "interval": 5,
-    "format-wifi": "<span color='#F0C674'>{ifname}</span> {essid} {ipaddr}",
-    "format-ethernet": "<span color='#F0C674'>{ifname}</span> {ipaddr}",
-    "format-disconnected": "<span color='#F0C674'>{ifname}</span> <span color='#707880'>disconnected</span>"
-  },
+    "memory": {
+        "interval": 2,
+        "format": "<span color='#00FF66'>RAM </span>{percentage}%"
+    },
 
-  "battery": {
-    "format": "BAT {capacity}%",
-    "format-charging": "CHG {capacity}%",
-    "states": {
-      "warning": 20
+    "cpu": {
+        "interval": 2,
+        "format": "<span color='#00FF66'>CPU </span>{usage}%"
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "<span color='#00FF66'>{ifname}</span> {essid} {ipaddr}",
+        "format-ethernet": "<span color='#00FF66'>{ifname}</span> {ipaddr}",
+        "format-disconnected": "<span color='#00FF66'>NET</span> OFF"
+    },
+
+    "battery": {
+        "format": "<span color='#00FF66'>BAT </span>{capacity}%",
+        "format-charging": "<span color='#00FF66'>CHG </span>{capacity}%",
+        "states": {
+            "warning": 20
+        }
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "<span color='#00FF66'>{:%H:%M}</span>",
+        "tooltip-format": "{:%Y-%m-%d %H:%M:%S}"
     }
-  },
-
-  "clock": {
-    "interval": 1,
-    "format": "<span color='#F0C674'>{:%H:%M}</span>",
-    "tooltip-format": "{:%Y-%m-%d %H:%M:%S}"
-  }
 }
-

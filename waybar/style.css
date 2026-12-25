@@ -1,68 +1,81 @@
-@define-color background      #282A2E;
-@define-color background-alt  #373B41;
-@define-color foreground      #C5C8C6;
-@define-color primary         #857C63;
-@define-color secondary       #8ABEB7;
-@define-color alert           #A54242;
-@define-color disabled        #707880;
+@define-color background #000000;
+@define-color foreground #FFFFFF;
+@define-color accent     #00FF66;
 
 * {
-  font-family: monospace;
-  font-size: 12pt;
-  border: none;
-  border-radius: 0;
-  min-height: 0;
+    font-family: monospace;
+    font-size: 10pt;
+    font-weight: normal;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
 }
 
 window#waybar {
-  background: @background;
-  color: @foreground;
-  border-top: 2px solid @primary;
-  transition: margin-bottom 0.2s ease, opacity 0.2s ease;
+    background: @background;
+    color: @foreground;
+    border: none;
+    min-height: 0;
+    transition: margin-bottom 0.2s ease, opacity 0.2s ease;
 }
 
 window#waybar.hidden {
-  margin-bottom: -26px;
-  opacity: 0;
+    margin-bottom: -24px;
+    opacity: 0;
+}
+
+#workspaces {
+    margin: 0;
+    padding: 0;
 }
 
 #workspaces button {
-  padding: 0 6px;
-  background: transparent;
-  color: @disabled;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: @foreground;
+    border: none;
+    box-shadow: none;
 }
 
 #workspaces button.active {
-  background: @background-alt;
-  color: @foreground;
-  border-bottom: 2px solid @primary;
+    color: @accent;
+    border-bottom: 1px solid @accent;
 }
 
 #workspaces button.urgent {
-  background: @alert;
-  color: @foreground;
+    color: @accent;
+    text-decoration: underline;
 }
 
 #window {
-  padding: 0 8px;
+    padding: 0 1rem;
+    margin: 0;
+    color: @foreground;
 }
 
-#filesystem,
-#pulseaudio,
-#memory,
-#cpu,
 #network,
-#battery,
+#pulseaudio,
 #clock,
-#keyboard-state {
-  padding: 0 6px;
+#custom-power {
+    padding: 0;
+    margin: 0 8px;
+    color: @foreground;
 }
 
-#pulseaudio.muted {
-  color: @disabled;
+#custom-power {
+    color: @accent;
+    margin-right: 4px;
 }
 
-#battery.warning {
-  color: @alert;
+tooltip {
+    background: @background;
+    color: @foreground;
+    border: 1px solid @foreground;
 }
 
+tooltip label {
+    color: @foreground;
+}

@@ -28,6 +28,7 @@ return {
 				ocaml = { "ocamlformat" },
 				markdown = { "prettier" },
 				tex = { "tex-fmt" },
+				typst = { "typstyle" },
 			},
 		})
 	end,
